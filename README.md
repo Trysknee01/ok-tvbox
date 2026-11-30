@@ -1,56 +1,55 @@
-# 自建 OK影视 源（参照饭太硬）
+# 自建 OK影视 TVBox 源（参照饭太硬）
 
-这是一套可被 **OK影视 / FongMi / 影视仓** 加载的 TVBox 单仓源，站点内容以饭太硬 `fty.json` 为蓝本精简重写，共 **49 个影视站 + 5 路直播 + 1 个 JSON 解析**。
+一套可被 **OK影视 / FongMi / 影视仓** 加载的 TVBox 单仓源，站点内容以饭太硬 `fty.json` 为蓝本精简重写，共 **49 个影视站 + 5 路直播 + 1 个 JSON 解析 + 网盘资源**。
+
+## 源地址（直接导入 `config.json`）
+
+任选其一，复制到 OK影视 的「配置地址 / 仓库」即可：
+
+| 线路 | 地址 |
+| --- | --- |
+| **jsDelivr CDN（推荐，最快）** | `https://cdn.jsdelivr.net/gh/Trysknee01/ok-tvbox@main/config.json` |
+| GitHub Pages | `https://trysknee01.github.io/ok-tvbox/config.json` |
+| GitHub 原始文件 | `https://raw.githubusercontent.com/Trysknee01/ok-tvbox/main/config.json` |
+
+> 导入的是 `config.json` 这一个文件；`jar/`、`FTY/`、`tvfan/` 会按相对路径自动拉取，均托管在本仓库同目录下，无需额外配置。
+
+## 在 OK影视 中导入
+
+1. 打开 OK影视 → 右上角「设置」。
+2. 找到「配置地址 / 仓库 / 线路」相关入口。
+3. 粘贴上面的任一 `config.json` 完整 URL。
+4. 保存后返回首页，站点即出现在列表。
 
 ## 目录结构
 
 ```
-mytvbox/
+ok-tvbox/
 ├── config.json            # 主配置（导入这个文件）
 ├── jar/
 │   └── fan.txt            # 饭太硬专用 Spider jar（含解密 .so，约 1.1MB）
 ├── FTY/                   # 饭太硬的 drpy2 脚本与数据（虎牙/斗鱼/兔小贝/课堂等）
 ├── tvfan/
 │   └── Cloud-drive.txt    # 网盘资源（115 网盘分享）
+├── 启动服务.bat            # 本地一键启动脚本（可选）
 └── README.md
 ```
 
-## 快速开始
+## 本地一键启动（可选，电脑与电视/盒子同一局域网）
 
-### 方式一：本地一键启动（电脑与电视/盒子同一局域网）
-
-双击 `启动服务.bat`，或在 `mytvbox` 目录执行：
+双击 `启动服务.bat`，或在仓库目录执行：
 
 ```bash
 python -m http.server 8000
 ```
 
-然后在 OK影视 的「配置地址」里填入：
+然后在 OK影视 填入：
 
 ```
 http://<本机局域网IP>:8000/config.json
 ```
 
-例如 `http://192.168.1.100:8000/config.json`（把 `192.168.1.100` 换成你电脑的局域网 IP，`ipconfig` 可查）。
-
-> 注意：电脑和电视/盒子必须在同一 Wi-Fi/局域网；Windows 防火墙若拦截请允许 Python 通过。
-
-### 方式二：上传到静态托管（长期可用）
-
-把整个 `mytvbox` 目录上传到任意支持目录结构的静态托管（GitHub Pages / Gitee Pages / Cloudflare Pages / 七牛云 / 对象存储等），然后在 OK影视 填入完整地址，例如：
-
-```
-https://你的域名/mytvbox/config.json
-```
-
-导入的是 `config.json` 这一个文件；`jar/`、`FTY/`、`tvfan/` 会按相对路径自动拉取，**必须与 config.json 放在一起**。
-
-## 在 OK影视 中导入
-
-1. 打开 OK影视 → 右上角「设置」。
-2. 找到「配置地址 / 仓库 / 线路」相关入口。
-3. 粘贴 `config.json` 的完整 URL。
-4. 保存后返回首页，站点即出现在列表。
+> 电脑和电视/盒子须在同一 Wi-Fi/局域网；Windows 防火墙若拦截请允许 Python 通过。
 
 ## 包含内容
 
